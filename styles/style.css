@@ -2,4 +2,318 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  background-color: var(--page-background-color);
+  background-image: var(--page-background-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.header,
+.footer {
+  padding: var(--page-padding);
+  block-size: 100vh;
+  min-block-size: 668px;
+}
+
+.header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+}
+
+.header__theme-menu {
+  justify-self: end;
+  align-self: center;
+}
+
+.header__theme-menu-list {
+  display: grid;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  display: block;
+  padding: 3px 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--interface-color);
+  line-height: 1;
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--accent-color-hover);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: var(--interface-color);
+}
+
+.header__theme-menu-button_active {
+  border-color: var(--interface-color);
+  pointer-events: none;
+}
+
+.header__title,
+.footer__title {
+  color: var(--heading-color);
+  font-size: var(--heading-font-size);
+  font-weight: 700;
+  line-height: 0.825;
+}
+
+.header__title {
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.title-decor {
+  background-color: var(--accent-color);
+  color: var(--title-color);
+}
+
+.header__description {
+  justify-self: end;
+  align-self: center;
+  font-weight: 700;
+}
+
+.header__rec {
+  position: absolute;
+  inset-block-start: var(--page-padding);
+  inset-inline-end: calc(var(--page-padding) + 9px);
+  display: var(--rec-display);
+  align-items: center;
+  gap: 10px;
+  color: var(--interface-color);
+  line-height: 25px;
+}
+
+.header__rec::after {
+  content: '';
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  color: var(--interface-color);
+  pointer-events: none;
+}
+
+.decorated-zone::before {
+  inset-block-start: var(--page-padding);
+  inset-inline-end: var(--page-padding);
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+}
+
+.decorated-zone::after {
+  inset-block-end: var(--page-padding);
+  inset-inline-start: var(--page-padding);
+  border-block-end: 1px solid currentColor;
+  border-inline-start: 1px solid currentColor;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap);
+  padding: var(--content-padding-block) var(--page-padding);
+}
+
+.content__section {
+  display: grid;
+  gap: var(--card-gap);
+  min-inline-size: 0;
+}
+
+.content__section-title {
+  color: var(--interface-color);
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.content__articles,
+.content__tips,
+.content__tips-list {
+  display: grid;
+  align-content: start;
+  gap: var(--card-gap);
+  min-inline-size: 0;
+}
+
+.content__article,
+.content__tip {
+  display: grid;
+  align-content: start;
+  gap: var(--paragraph-gap);
+  min-inline-size: 0;
+}
+
+.content__article-title,
+.gallery__title {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.content__article-title_weight_regular {
+  font-weight: 400;
+}
+
+.content__tips-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content__text {
+  overflow-wrap: break-word;
+}
+
+.gallery {
+  display: grid;
+  gap: var(--gallery-gap);
+  min-inline-size: 0;
+}
+
+.gallery__images {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gallery-gap);
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.content__link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.content__link:hover {
+  border-block-end: 1px solid currentColor;
+}
+
+.content__link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 0;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+}
+
+.footer__title {
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+@media (width >= 768px) {
+  .header,
+  .footer {
+    min-block-size: 1024px;
+  }
+
+  .header__title {
+    margin-inline-start: calc(0px - var(--page-padding));
+  }
+
+  .header__description {
+    inline-size: 50%;
+  }
+
+  .content__section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .content__section_type_factors .content__articles {
+    grid-column: 1 / -1;
+  }
+
+  .gallery__images {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'sunset sunset ice-cream'
+      'tape books ice-cream'
+      'tape street street';
+  }
+
+  .gallery__image {
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: cover;
+  }
+
+  .gallery__image_type_sunset {
+    grid-area: sunset;
+  }
+
+  .gallery__image_type_ice-cream {
+    grid-area: ice-cream;
+  }
+
+  .gallery__image_type_tape {
+    grid-area: tape;
+  }
+
+  .gallery__image_type_books {
+    grid-area: books;
+  }
+
+  .gallery__image_type_street {
+    grid-area: street;
+  }
+}
+
+@media (width >= 1024px) {
+  .header,
+  .footer {
+    min-block-size: 768px;
+  }
+
+  .header__theme-menu {
+    justify-self: center;
+    align-self: start;
+  }
+
+  .header__theme-menu-list {
+    grid-auto-flow: column;
+  }
+
+  .content__section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content__section_type_reasons .content__articles,
+  .content__section_type_tips .content__tips {
+    grid-column: 2 / -1;
+  }
+
+  .content__section_type_factors .content__articles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
